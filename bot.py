@@ -25,7 +25,8 @@ import task_manager
 load_dotenv()
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
-OPENCODE_CMD = os.getenv("OPENCODE_CMD", "").strip()
+# 优先 OPENCODE_CMD，未设置时自动从 PATH 查找 opencode
+OPENCODE_CMD = os.getenv("OPENCODE_CMD", "").strip() or shutil.which("opencode") or ""
 OPENCODE_MODEL = os.getenv("OPENCODE_MODEL", "").strip()
 DEFAULT_WORKDIR = os.getenv("OPENCODE_WORKDIR", "").strip()
 OPENCODE_TIMEOUT = int(os.getenv("OPENCODE_TIMEOUT", "600"))
