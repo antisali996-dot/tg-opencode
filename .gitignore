@@ -1,0 +1,10 @@
+venv/
+.env
+__pycache__/
+*.pyc
+*.log
+*.lock
+*.pid
+state.json
+*.bak_v0.2
+tg_files/
