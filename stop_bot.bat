@@ -1,8 +1,17 @@
-Ôªø@echo off
-chcp 65001 >nul
+@echo off
+rem === TG Bot ÷«ƒ‹Õ£÷π ===
+rem 1. Ω· ¯»ŒŒÒº∆ªÆ≥Ã–Ú»ŒŒÒ
 schtasks /end /tn "tg-opencode-bot" >nul 2>&1
+rem 2. «ø…± bot.py Ω¯≥Ã
 powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -match 'bot\.py' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
-echo.
-echo [OK] TG Bot Â∑≤ÂÅúÊ≠¢
+rem 3. —È÷§ «∑Ò»´≤øÕ£÷π
+powershell -NoProfile -Command "Start-Sleep 2; if (Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -match 'bot\.py' }) { exit 1 } else { exit 0 }"
+if %errorlevel%==0 (
+    echo.
+    echo [OK] TG Bot “—Õ£÷π
+) else (
+    echo.
+    echo [!] »‘”– bot Ω¯≥Ã≤–¡Ù£¨«Î ÷∂ØºÏ≤È»ŒŒÒπ‹¿Ì∆˜
+)
 echo.
 pause

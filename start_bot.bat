@@ -1,13 +1,25 @@
-ï»¿@echo off
-chcp 65001 >nul
-schtasks /run /tn "tg-opencode-bot"
+@echo off
+rem === TG Bot ÖÇÄÜÆô¶¯ ===
+rem 1. ÒÑÔÚÔËĞĞ£¿Ö±½ÓÌáÊ¾
+powershell -NoProfile -Command "if (Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -match 'bot\.py' }) { exit 0 } else { exit 1 }"
 if %errorlevel%==0 (
     echo.
-    echo [OK] TG Bot å·²å¯åŠ¨
-    echo è‹¥å·²åœ¨è¿è¡Œåˆ™å¿½ç•¥ä¸Šæ–¹æç¤º
+    echo [OK] TG Bot ÒÑÔÚÔËĞĞ
+    echo.
+    pause
+    exit /b 0
+)
+rem 2. Æô¶¯ÈÎÎñ¼Æ»®³ÌĞòÈÎÎñ
+schtasks /run /tn "tg-opencode-bot"
+rem 3. µÈ´ı²¢ÑéÖ¤½ø³ÌÕæÊµÆğÀ´
+powershell -NoProfile -Command "Start-Sleep 6; if (Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -match 'bot\.py' }) { exit 0 } else { exit 1 }"
+if %errorlevel%==0 (
+    echo.
+    echo [OK] TG Bot ÒÑÆô¶¯
 ) else (
     echo.
-    echo [!] å¯åŠ¨å¤±è´¥ï¼Œå¯èƒ½å·²åœ¨è¿è¡Œ
+    echo [!] ÈÎÎñÒÑ´¥·¢µ«½ø³ÌÎ´È·ÈÏ£¬Çë²é¿´ bot.log
+    echo     »òÊÖ¶¯ÔËĞĞ: venv\Scripts\python -u bot.py
 )
 echo.
 pause

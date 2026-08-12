@@ -1,7 +1,7 @@
 @echo off
-rem é˜²åŒå¼€ï¼šå·²æœ‰ bot.py è¿›ç¨‹åˆ™ç›´æŽ¥é€€å‡º
+rem ·ÀË«¿ª£ºÒÑÓÐ bot.py ½ø³ÌÔòÖ±½ÓÍË³ö
 powershell -NoProfile -Command "if (Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Where-Object { $_.CommandLine -match 'bot\.py' }) { exit 1 }"
 if %errorlevel%==1 exit /b 0
-rem ç›¸å¯¹è„šæœ¬ç›®å½•è¿è¡Œï¼ˆæ”¯æŒä»»æ„å®‰è£…ä½ç½®ï¼‰
+rem Ïà¶Ô½Å±¾Ä¿Â¼ÔËÐÐ£¨Ö§³ÖÈÎÒâ°²×°Î»ÖÃ£©
 cd /d "%~dp0"
 "%~dp0venv\Scripts\python.exe" -u "%~dp0bot.py" >> "%~dp0bot.log" 2>&1
